@@ -1,0 +1,26 @@
+[
+  {
+    "id": "16de074d",
+    "crypto_id": "polkadot",
+    "symbol": "DOT",
+    "type": "buy",
+    "quantity": 8.915198,
+    "price_eur": 1.12168,
+    "total_eur": 10.0,
+    "fees": 1.0,
+    "date": "2026-03-28 14:11",
+    "notes": "Achat "
+  },
+  {
+    "id": "a13352d7",
+    "crypto_id": "solana",
+    "symbol": "SOL",
+    "type": "buy",
+    "quantity": 0.138339,
+    "price_eur": 72.286,
+    "total_eur": 10.0,
+    "fees": 1.0,
+    "date": "2026-03-28 14:11",
+    "notes": "Achat de solana"
+  }
+]

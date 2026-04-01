@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rapport Crypto - Mars 2026</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --green: #3fb950;
+    --red: #f85149;
+    --yellow: #d29922;
+    --blue: #58a6ff;
+    --purple: #bc8cff;
+    --orange: #f0883e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+  /* Header */
+  .header { text-align: center; padding: 40px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+  .header h1 { font-size: 2.2em; margin-bottom: 8px; background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .header .subtitle { color: var(--muted); font-size: 1.1em; }
+  .header .date { color: var(--yellow); font-size: 0.9em; margin-top: 6px; }
+  .disclaimer-top { background: #1c1208; border: 1px solid var(--yellow); border-radius: 8px; padding: 14px 18px; margin-bottom: 30px; font-size: 0.85em; color: var(--yellow); text-align: center; }
+
+  /* Market Overview */
+  .market-overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 30px; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; text-align: center; }
+  .stat-card .label { color: var(--muted); font-size: 0.8em; text-transform: uppercase; letter-spacing: 1px; }
+  .stat-card .value { font-size: 1.6em; font-weight: 700; margin-top: 4px; }
+  .stat-card .value.green { color: var(--green); }
+  .stat-card .value.red { color: var(--red); }
+  .stat-card .value.yellow { color: var(--yellow); }
+
+  /* Section titles */
+  h2 { font-size: 1.5em; margin: 30px 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+  h2 .emoji { margin-right: 8px; }
+  h3 { font-size: 1.15em; margin: 20px 0 10px; color: var(--blue); }
+
+  /* Crypto table */
+  .crypto-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+  .crypto-table th { background: var(--card); color: var(--muted); font-size: 0.75em; text-transform: uppercase; letter-spacing: 1px; padding: 12px 10px; text-align: left; border-bottom: 2px solid var(--border); }
+  .crypto-table td { padding: 14px 10px; border-bottom: 1px solid var(--border); font-size: 0.92em; }
+  .crypto-table tr:hover { background: rgba(88,166,255,0.04); }
+  .crypto-table .name { font-weight: 600; }
+  .crypto-table .ticker { color: var(--muted); font-size: 0.85em; }
+  .positive { color: var(--green); font-weight: 600; }
+  .negative { color: var(--red); font-weight: 600; }
+
+  /* Catalyst cards */
+  .catalyst-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .catalyst-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; position: relative; overflow: hidden; }
+  .catalyst-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .catalyst-card.hot::before { background: linear-gradient(90deg, var(--green), var(--blue)); }
+  .catalyst-card.warm::before { background: linear-gradient(90deg, var(--yellow), var(--orange)); }
+  .catalyst-card .coin-name { font-size: 1.2em; font-weight: 700; margin-bottom: 4px; }
+  .catalyst-card .ytd { font-size: 0.9em; margin-bottom: 10px; }
+  .catalyst-card .catalyst-text { color: var(--muted); font-size: 0.88em; margin-bottom: 12px; }
+  .catalyst-card .metrics { display: flex; gap: 16px; flex-wrap: wrap; }
+  .catalyst-card .metric { background: rgba(88,166,255,0.08); border-radius: 6px; padding: 6px 10px; font-size: 0.8em; }
+  .catalyst-card .metric .metric-label { color: var(--muted); }
+  .catalyst-card .metric .metric-value { font-weight: 600; }
+
+  /* Probability section */
+  .proba-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+  .proba-table th { background: var(--card); color: var(--muted); font-size: 0.75em; text-transform: uppercase; letter-spacing: 1px; padding: 12px 10px; text-align: left; border-bottom: 2px solid var(--border); }
+  .proba-table td { padding: 12px 10px; border-bottom: 1px solid var(--border); font-size: 0.9em; vertical-align: top; }
+  .proba-table tr:hover { background: rgba(88,166,255,0.04); }
+
+  /* Progress bar */
+  .prob-bar { width: 100%; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; margin-top: 4px; }
+  .prob-fill { height: 100%; border-radius: 4px; }
+  .prob-fill.high { background: var(--green); }
+  .prob-fill.medium { background: var(--yellow); }
+  .prob-fill.low { background: var(--red); }
+
+  /* Risk level badges */
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.75em; font-weight: 600; }
+  .badge-low { background: rgba(63,185,80,0.15); color: var(--green); }
+  .badge-medium { background: rgba(210,153,34,0.15); color: var(--yellow); }
+  .badge-high { background: rgba(248,81,73,0.15); color: var(--red); }
+  .badge-extreme { background: rgba(248,81,73,0.3); color: #ff6b6b; }
+
+  /* Scam section */
+  .scam-card { background: #1a0f0f; border: 1px solid var(--red); border-radius: 10px; padding: 18px; margin-bottom: 12px; }
+  .scam-card h4 { color: var(--red); margin-bottom: 6px; }
+  .scam-card p { color: var(--muted); font-size: 0.88em; }
+
+  /* Strategy section */
+  .strategy-box { background: var(--card); border: 1px solid var(--green); border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+  .strategy-box h4 { color: var(--green); margin-bottom: 8px; }
+  .strategy-box p { font-size: 0.9em; color: var(--muted); }
+  .strategy-box .rule { margin: 8px 0; padding: 6px 12px; background: rgba(63,185,80,0.06); border-left: 3px solid var(--green); font-size: 0.88em; }
+
+  /* Simulation */
+  .sim-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  .sim-table th, .sim-table td { padding: 10px; text-align: center; border: 1px solid var(--border); font-size: 0.88em; }
+  .sim-table th { background: var(--card); color: var(--muted); text-transform: uppercase; font-size: 0.75em; letter-spacing: 1px; }
+  .sim-table .scenario { font-weight: 600; text-align: left; }
+
+  /* Footer */
+  .footer { margin-top: 40px; padding: 20px; text-align: center; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.8em; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.5em; }
+    .market-overview { grid-template-columns: 1fr 1fr; }
+    .catalyst-grid { grid-template-columns: 1fr; }
+    .crypto-table, .proba-table, .sim-table { font-size: 0.82em; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>Rapport d'Analyse Crypto</h1>
+    <div class="subtitle">Top 10 + 5 Cryptos Catalyseurs &mdash; Analyse de Trading Realiste</div>
+    <div class="date">28 Mars 2026 &mdash; Donnees en temps reel</div>
+  </div>
+
+  <div class="disclaimer-top">
+    Ce rapport est purement informatif. Je ne suis pas conseiller financier. Tout investissement crypto comporte un risque de perte totale. Les probabilites indiquees sont des estimations basees sur l'analyse de marche, pas des garanties.
+  </div>
+
+  <!-- MARKET OVERVIEW -->
+  <h2>Marche Global</h2>
+  <div class="market-overview">
+    <div class="stat-card">
+      <div class="label">Market Cap Total</div>
+      <div class="value">$2.37T</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Dominance BTC</div>
+      <div class="value">56%</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Dominance ETH</div>
+      <div class="value">10.2%</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Fear & Greed Index</div>
+      <div class="value red">18 (Peur extreme)</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Sentiment General</div>
+      <div class="value yellow">Prudent</div>
+    </div>
+  </div>
+
+  <!-- TOP 10 CRYPTO TABLE -->
+  <h2>Top 10 Cryptos par Market Cap</h2>
+  <p style="color:var(--muted);font-size:0.9em;margin-bottom:14px;">Donnees live CoinMarketCap &mdash; 28 mars 2026</p>
+  <div style="overflow-x:auto;">
+  <table class="crypto-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Crypto</th>
+        <th>Prix</th>
+        <th>24h</th>
+        <th>7j</th>
+        <th>Market Cap</th>
+        <th>Risque</th>
+        <th>Verdict Court Terme</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><span class="name">Bitcoin</span> <span class="ticker">BTC</span></td>
+        <td>$66,407</td>
+        <td class="positive">+0.27%</td>
+        <td class="positive">+6.09%</td>
+        <td>$1.33T</td>
+        <td><span class="badge badge-low">Faible</span></td>
+        <td>Accumulation &mdash; 20M BTC mines en mars, choc d'offre potentiel</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><span class="name">Ethereum</span> <span class="ticker">ETH</span></td>
+        <td>$1,998</td>
+        <td class="positive">+0.49%</td>
+        <td class="positive">+7.38%</td>
+        <td>$241B</td>
+        <td><span class="badge badge-low">Faible</span></td>
+        <td>Solide &mdash; $67.8B TVL DeFi, 68% de part de marche</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><span class="name">Tether</span> <span class="ticker">USDT</span></td>
+        <td>$0.999</td>
+        <td class="positive">+0.01%</td>
+        <td class="positive">+0.05%</td>
+        <td>$184B</td>
+        <td><span class="badge badge-low">Stablecoin</span></td>
+        <td>Stablecoin &mdash; Pas de trading speculatif</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><span class="name">BNB</span> <span class="ticker">BNB</span></td>
+        <td>$612</td>
+        <td class="positive">+0.23%</td>
+        <td class="positive">+4.91%</td>
+        <td>$83.5B</td>
+        <td><span class="badge badge-medium">Moyen</span></td>
+        <td>Fort &mdash; +20.6% sur 30j, meilleur performer des majors</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><span class="name">XRP</span> <span class="ticker">XRP</span></td>
+        <td>$1.33</td>
+        <td class="positive">+0.77%</td>
+        <td class="positive">+7.36%</td>
+        <td>$82.1B</td>
+        <td><span class="badge badge-medium">Moyen</span></td>
+        <td>En reprise &mdash; Resolution Ripple/SEC positive pour le marche</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><span class="name">USDC</span> <span class="ticker">USDC</span></td>
+        <td>$1.00</td>
+        <td class="positive">+0.02%</td>
+        <td class="positive">+0.00%</td>
+        <td>$77.8B</td>
+        <td><span class="badge badge-low">Stablecoin</span></td>
+        <td>Stablecoin &mdash; Pas de trading speculatif</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><span class="name">Solana</span> <span class="ticker">SOL</span></td>
+        <td>$82.68</td>
+        <td class="positive">+0.50%</td>
+        <td class="positive">+8.29%</td>
+        <td>$47.3B</td>
+        <td><span class="badge badge-medium">Moyen</span></td>
+        <td>Prometteur &mdash; Upgrade Alpenglow (finalite 100ms) en approche</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td><span class="name">TRON</span> <span class="ticker">TRX</span></td>
+        <td>$0.315</td>
+        <td class="positive">+0.89%</td>
+        <td class="positive">+1.76%</td>
+        <td>$29.8B</td>
+        <td><span class="badge badge-medium">Moyen</span></td>
+        <td>Stable &mdash; Ecosysteme stablecoin solide</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td><span class="name">Dogecoin</span> <span class="ticker">DOGE</span></td>
+        <td>$0.091</td>
+        <td class="positive">+1.42%</td>
+        <td class="positive">+2.76%</td>
+        <td>$14B</td>
+        <td><span class="badge badge-high">Eleve</span></td>
+        <td>Speculatif &mdash; Meme coin, tres volatile, pas de fondamentaux solides</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td><span class="name">Hyperliquid</span> <span class="ticker">HYPE</span></td>
+        <td>$40.08</td>
+        <td class="positive">+4.47%</td>
+        <td class="positive">+0.71%</td>
+        <td>$10.3B</td>
+        <td><span class="badge badge-medium">Moyen</span></td>
+        <td>En feu &mdash; +50% YTD, passage en L1, mecanisme de burn</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- 5 CRYPTOS CATALYSEURS -->
+  <h2>5 Cryptos a Fort Catalyseur (Potentiel de Hausse)</h2>
+  <p style="color:var(--muted);font-size:0.9em;margin-bottom:16px;">Ces cryptos ont des evenements concrets et confirmes qui pourraient provoquer une hausse significative.</p>
+
+  <div class="catalyst-grid">
+    <div class="catalyst-card hot">
+      <div class="coin-name">Hyperliquid (HYPE)</div>
+      <div class="ytd positive">+50% YTD</div>
+      <div class="catalyst-text">
+        Transition vers blockchain Layer-1 avec mecanisme "buyback and burn". Integration HIP-3 permettant la creation de perpetuals sur petrole et or. Volume de trading : $2.6T.
+      </div>
+      <div class="metrics">
+        <div class="metric"><span class="metric-label">Prix: </span><span class="metric-value">$40.08</span></div>
+        <div class="metric"><span class="metric-label">Catalyseur: </span><span class="metric-value">HIP-3 + L1</span></div>
+        <div class="metric"><span class="metric-label">Dispo Coinbase: </span><span class="metric-value">Verifier</span></div>
+      </div>
+    </div>
+
+    <div class="catalyst-card hot">
+      <div class="coin-name">Polkadot (DOT)</div>
+      <div class="ytd positive">Halving le 14 mars !</div>
+      <div class="catalyst-text">
+        Premier halving de l'histoire du reseau : reduction de 54% de l'emission annuelle (de 120M a 55M DOT). C'est un choc d'offre majeur, similaire aux halvings Bitcoin qui ont historiquement precede des hausses.
+      </div>
+      <div class="metrics">
+        <div class="metric"><span class="metric-label">Catalyseur: </span><span class="metric-value">Halving -54% supply</span></div>
+        <div class="metric"><span class="metric-label">Timing: </span><span class="metric-value">Deja effectue</span></div>
+        <div class="metric"><span class="metric-label">Dispo Coinbase: </span><span class="metric-value">Oui</span></div>
+      </div>
+    </div>
+
+    <div class="catalyst-card hot">
+      <div class="coin-name">Solana (SOL)</div>
+      <div class="ytd positive">+8.29% sur 7j</div>
+      <div class="catalyst-text">
+        L'upgrade Alpenglow va accelerer la finalite des transactions de 12.8 secondes a 100-150 millisecondes. C'est un game-changer technique qui positionne SOL comme concurrent serieux d'ETH.
+      </div>
+      <div class="metrics">
+        <div class="metric"><span class="metric-label">Prix: </span><span class="metric-value">$82.68</span></div>
+        <div class="metric"><span class="metric-label">Catalyseur: </span><span class="metric-value">Alpenglow upgrade</span></div>
+        <div class="metric"><span class="metric-label">Dispo Coinbase: </span><span class="metric-value">Oui</span></div>
+      </div>
+    </div>
+
+    <div class="catalyst-card warm">
+      <div class="coin-name">Chainlink (LINK)</div>
+      <div class="ytd positive">Expansion CCIP</div>
+      <div class="catalyst-text">
+        Le Cross-Chain Interoperability Protocol (CCIP) s'etend sur 46+ blockchains et protege desormais plus de $100 milliards en valeur. Position d'infrastructure incontournable dans l'ecosysteme multi-chain.
+      </div>
+      <div class="metrics">
+        <div class="metric"><span class="metric-label">Catalyseur: </span><span class="metric-value">CCIP 46+ chains</span></div>
+        <div class="metric"><span class="metric-label">TVL Protege: </span><span class="metric-value">$100B+</span></div>
+        <div class="metric"><span class="metric-label">Dispo Coinbase: </span><span class="metric-value">Oui</span></div>
+      </div>
+    </div>
+
+    <div class="catalyst-card warm">
+      <div class="coin-name">DeXe (DEXE)</div>
+      <div class="ytd positive">+125% YTD</div>
+      <div class="catalyst-text">
+        Adoption institutionnelle massive pour la gestion securisee de tresoreries DAO. Le "Validator" voting layer est devenu le standard de l'industrie. Attention : RSI a 84 (suracheté).
+      </div>
+      <div class="metrics">
+        <div class="metric"><span class="metric-label">Gain YTD: </span><span class="metric-value positive">+125%</span></div>
+        <div class="metric"><span class="metric-label">RSI: </span><span class="metric-value negative">84 (surachete)</span></div>
+        <div class="metric"><span class="metric-label">Dispo Coinbase: </span><span class="metric-value">Verifier</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBABILITES REALISTES -->
+  <h2>Probabilites Realistes de Reussite & Benefices</h2>
+  <p style="color:var(--muted);font-size:0.9em;margin-bottom:16px;">Basees sur les performances historiques des traders professionnels, les conditions de marche actuelles, et les catalyseurs confirmes. Un Fear & Greed Index a 18 signale de la peur extreme &mdash; historiquement un bon point d'entree, mais aussi un signal de forte volatilite.</p>
+
+  <div style="overflow-x:auto;">
+  <table class="proba-table">
+    <thead>
+      <tr>
+        <th>Crypto</th>
+        <th>Horizon</th>
+        <th>Benefice Potentiel</th>
+        <th>Probabilite de Reussite</th>
+        <th>Risque de Perte</th>
+        <th>Commentaire</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Bitcoin (BTC)</strong></td>
+        <td>1 semaine</td>
+        <td class="positive">+3% a +8%</td>
+        <td>
+          55-60%
+          <div class="prob-bar"><div class="prob-fill medium" style="width:57%"></div></div>
+        </td>
+        <td>-5% a -12%</td>
+        <td>Momentum 7j positif. 20M BTC mine = narratif bullish. Risque macro (petrole $100+).</td>
+      </tr>
+      <tr>
+        <td><strong>Ethereum (ETH)</strong></td>
+        <td>1 semaine</td>
+        <td class="positive">+4% a +10%</td>
+        <td>
+          50-58%
+          <div class="prob-bar"><div class="prob-fill medium" style="width:54%"></div></div>
+        </td>
+        <td>-6% a -15%</td>
+        <td>Sous-evalue par rapport au TVL. Beta eleve sur BTC. Si BTC monte, ETH suit plus fort.</td>
+      </tr>
+      <tr>
+        <td><strong>BNB</strong></td>
+        <td>1 semaine</td>
+        <td class="positive">+2% a +7%</td>
+        <td>
+          55%
+          <div class="prob-bar"><div class="prob-fill medium" style="width:55%"></div></div>
+        </td>
+        <td>-4% a -10%</td>
+        <td>Meilleur performer 30j (+20.6%). Risque de correction apres rally.</td>
+      </tr>
+      <tr>
+        <td><strong>Solana (SOL)</strong></td>
+        <td>1-4 sem.</td>
+        <td class="positive">+8% a +20%</td>
+        <td>
+          45-55%
+          <div class="prob-bar"><div class="prob-fill medium" style="width:50%"></div></div>
+        </td>
+        <td>-10% a -25%</td>
+        <td>Alpenglow = catalyseur fort. Mais volatilite elevee. Bon ratio risque/recompense.</td>
+      </tr>
+      <tr>
+        <td><strong>Polkadot (DOT)</strong></td>
+        <td>1-4 sem.</td>
+        <td class="positive">+10% a +25%</td>
+        <td>
+          40-50%
+          <div class="prob-bar"><div class="prob-fill low" style="width:45%"></div></div>
+        </td>
+        <td>-10% a -20%</td>
+        <td>Halving effectue = offre reduite. Effet retarde possible comme pour BTC halvings.</td>
+      </tr>
+      <tr>
+        <td><strong>Chainlink (LINK)</strong></td>
+        <td>1-4 sem.</td>
+        <td class="positive">+5% a +15%</td>
+        <td>
+          50%
+          <div class="prob-bar"><div class="prob-fill medium" style="width:50%"></div></div>
+        </td>
+        <td>-8% a -18%</td>
+        <td>Infrastructure essentielle. CCIP sur 46+ chains. Croissance organique solide.</td>
+      </tr>
+      <tr>
+        <td><strong>XRP</strong></td>
+        <td>1 semaine</td>
+        <td class="positive">+3% a +10%</td>
+        <td>
+          48%
+          <div class="prob-bar"><div class="prob-fill medium" style="width:48%"></div></div>
+        </td>
+        <td>-5% a -15%</td>
+        <td>Reprise technique. Mais dependant des nouvelles reglementaires US.</td>
+      </tr>
+      <tr>
+        <td><strong>Hyperliquid (HYPE)</strong></td>
+        <td>1-4 sem.</td>
+        <td class="positive">+10% a +30%</td>
+        <td>
+          40-48%
+          <div class="prob-bar"><div class="prob-fill low" style="width:44%"></div></div>
+        </td>
+        <td>-15% a -30%</td>
+        <td>Momentum fort mais deja +50% YTD. Risque de pullback. High risk / high reward.</td>
+      </tr>
+      <tr>
+        <td><strong>DOGE</strong></td>
+        <td>1 semaine</td>
+        <td class="positive">+5% a +20%</td>
+        <td>
+          30-35%
+          <div class="prob-bar"><div class="prob-fill low" style="width:32%"></div></div>
+        </td>
+        <td>-10% a -30%</td>
+        <td>Pure speculation. Aucun fondamental. Mouvement depend des tweets/memes. A EVITER pour du serieux.</td>
+      </tr>
+      <tr>
+        <td><strong>DeXe (DEXE)</strong></td>
+        <td>1-4 sem.</td>
+        <td class="positive">+5% a +15%</td>
+        <td>
+          35%
+          <div class="prob-bar"><div class="prob-fill low" style="width:35%"></div></div>
+        </td>
+        <td>-15% a -35%</td>
+        <td>RSI a 84 = surachete. +125% YTD = correction probable. Attendre un pullback avant d'entrer.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- SIMULATION MICRO-TRANSACTIONS -->
+  <h2>Simulation : Micro-Transactions de 10EUR</h2>
+  <p style="color:var(--muted);font-size:0.9em;margin-bottom:16px;">Voici ce que des mises de 10EUR peuvent realiser selon differents scenarios, en se basant sur des donnees reelles de performance des traders.</p>
+
+  <table class="sim-table">
+    <thead>
+      <tr>
+        <th>Scenario</th>
+        <th>Rendement / Trade</th>
+        <th>Win Rate</th>
+        <th>Trades / Semaine</th>
+        <th>Gain Net / Semaine</th>
+        <th>Realisme</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="scenario" style="color:var(--green)">Optimiste (bon trader)</td>
+        <td>+5% en moyenne</td>
+        <td>60%</td>
+        <td>20</td>
+        <td style="color:var(--green)"><strong>+4EUR</strong></td>
+        <td><span class="badge badge-low">Realiste</span></td>
+      </tr>
+      <tr>
+        <td class="scenario" style="color:var(--yellow)">Moyen</td>
+        <td>+3% en moyenne</td>
+        <td>50%</td>
+        <td>20</td>
+        <td style="color:var(--yellow)"><strong>+0EUR (breakeven)</strong></td>
+        <td><span class="badge badge-medium">Probable</span></td>
+      </tr>
+      <tr>
+        <td class="scenario" style="color:var(--red)">Pessimiste (debutant)</td>
+        <td>+2% gains / -5% pertes</td>
+        <td>40%</td>
+        <td>20</td>
+        <td style="color:var(--red)"><strong>-44EUR</strong></td>
+        <td><span class="badge badge-high">Tres probable</span></td>
+      </tr>
+      <tr>
+        <td class="scenario" style="color:var(--purple)">Ta demande initiale</td>
+        <td>+25% / trade</td>
+        <td>100%</td>
+        <td>50+</td>
+        <td style="color:var(--purple)"><strong>+1000EUR</strong></td>
+        <td><span class="badge badge-extreme">Impossible</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="strategy-box">
+    <h4>La realite des chiffres</h4>
+    <p>Les traders professionnels visent 5-10% par mois (pas par jour). Le taux de reussite a long terme en day trading est de 1 a 4% seulement. Les bots de trading les plus performants en 2026 font 12-25% annualise. Les traders utilisant du levier ont un rendement moyen de -4.53%.</p>
+  </div>
+
+  <!-- SCAMS -->
+  <h2>Scams & Arnaques a Eviter (Mars 2026)</h2>
+  <p style="color:var(--muted);font-size:0.9em;margin-bottom:16px;">+$6 milliards de pertes en debut 2026 rien qu'en rug pulls de memecoins. Voici les menaces actives.</p>
+
+  <div class="scam-card">
+    <h4>1. Deepfakes IA (+340% en 2026)</h4>
+    <p>Des videos ultra-realistes de Elon Musk, Vitalik Buterin etc. promettent de doubler vos cryptos. Un seul stream deepfake Musk a vole $5M+ en 20 minutes. REGLE : Personne ne double vos cryptos. Jamais.</p>
+  </div>
+  <div class="scam-card">
+    <h4>2. Rug Pulls de Memecoins (80% des cas)</h4>
+    <p>Les memecoins representent 80% des rug pulls avec $6B de pertes. Exemple : Meteora ou des insiders controlaient 95% du supply ($69M de pertes retail). REGLE : Verifier la distribution des tokens sur-chain avant d'acheter.</p>
+  </div>
+  <div class="scam-card">
+    <h4>3. Pig Butchering (arnaques sentimentales)</h4>
+    <p>Quelqu'un sur une app de dating ou sur les reseaux sociaux gagne votre confiance, se montre riche, puis vous dirige vers une fausse plateforme. REGLE : Ne jamais investir sur recommandation d'un inconnu en ligne.</p>
+  </div>
+  <div class="scam-card">
+    <h4>4. Faux Support / Phishing Discord</h4>
+    <p>Un "support" sur Discord vous envoie un lien vers un faux site d'echange. Un Californien a perdu $100K via un faux site Arkadiko. REGLE : Toujours taper l'URL manuellement, ne jamais cliquer de lien en DM.</p>
+  </div>
+  <div class="scam-card">
+    <h4>5. Signaux d'alerte universels</h4>
+    <p>Rendements garantis ("20% par mois garanti"), pression a recruter d'autres membres, frais non transparents, pas d'enregistrement reglementaire verifiable, pression a investir vite = FUYEZ.</p>
+  </div>
+
+  <!-- STRATEGIE RECOMMANDEE -->
+  <h2>Strategie Recommandee (Realiste, pour Coinbase)</h2>
+
+  <div class="strategy-box">
+    <h4>Regle 1 : Ne risquer que ce que tu peux perdre</h4>
+    <div class="rule">Avec des mises de 10EUR, tu perds au maximum 10EUR par trade. C'est bien. Mais n'investis JAMAIS de l'argent dont tu as besoin.</div>
+  </div>
+  <div class="strategy-box">
+    <h4>Regle 2 : Privilegier les cryptos avec catalyseurs confirmes</h4>
+    <div class="rule">DOT (halving effectue), SOL (upgrade Alpenglow), LINK (CCIP expansion) ont des raisons fondamentales de monter. Pas du hype vide.</div>
+  </div>
+  <div class="strategy-box">
+    <h4>Regle 3 : Entrer quand le Fear & Greed est bas</h4>
+    <div class="rule">Le Fear & Greed est a 18 (peur extreme). Historiquement, acheter dans la peur et vendre dans l'euphorie est la strategie la plus rentable. Le moment est potentiellement bon pour des positions.</div>
+  </div>
+  <div class="strategy-box">
+    <h4>Regle 4 : Objectifs realistes et stop-loss</h4>
+    <div class="rule">Viser +5 a +10% par trade, pas +25%. Mettre un stop-loss a -5%. Prendre ses profits partiels quand l'objectif est atteint.</div>
+  </div>
+  <div class="strategy-box">
+    <h4>Regle 5 : Diversifier sur 3-5 cryptos</h4>
+    <div class="rule">Ne pas tout mettre sur un seul token. Repartir : 40% BTC/ETH (securite), 40% SOL/DOT/LINK (croissance), 20% HYPE (speculatif).</div>
+  </div>
+
+  <!-- OBJECTIF REALISTE -->
+  <h2>Objectif Realiste sur 1 Semaine</h2>
+  <div class="strategy-box" style="border-color: var(--blue);">
+    <h4 style="color: var(--blue);">Avec un capital de 50-100EUR en micro-transactions de 10EUR</h4>
+    <div class="rule">Scenario optimiste : +5 a +15EUR de benefice (5-15%)</div>
+    <div class="rule">Scenario moyen : +0 a +5EUR (breakeven a leger gain)</div>
+    <div class="rule">Scenario pessimiste : -10 a -30EUR (pertes)</div>
+    <p style="margin-top:12px;font-size:0.9em;">Pour viser 1000EUR de benefice en 1 semaine, il faudrait un capital de depart d'environ 10 000-20 000EUR avec un rendement exceptionnel de 5-10%, ou des trades a tres haut levier (ce qui mene a la ruine dans 96% des cas).</p>
+  </div>
+
+  <!-- NEWS CLES -->
+  <h2>News Cles a Surveiller (Catalyseurs de Hausse)</h2>
+  <div class="strategy-box" style="border-color: var(--purple);">
+    <h4 style="color: var(--purple);">Evenements pouvant declencher un rally</h4>
+    <div class="rule"><strong>Fed :</strong> 1-2 baisses de taux de 25bps attendues d'ici Q3 2026. Historiquement = bull run crypto.</div>
+    <div class="rule"><strong>20M BTC :</strong> Seulement 1M de BTC restent a miner (95.2% de tous les BTC emis). Narratif de rarete.</div>
+    <div class="rule"><strong>Legislation US :</strong> Grayscale s'attend a une loi bipartisane sur les crypto-actifs en 2026.</div>
+    <div class="rule"><strong>ETFs institutionnels :</strong> Les ETFs devraient acheter plus de 100% de la nouvelle offre BTC, ETH, SOL en 2026 (Bitwise).</div>
+    <div class="rule"><strong>Alpenglow (SOL) :</strong> Upgrade de finalite de transaction = catalyseur technique majeur, H1 2026.</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p><strong>Disclaimer :</strong> Ce rapport est informatif. Il ne constitue pas un conseil financier.<br>
+    Les probabilites sont des estimations basees sur des donnees de marche, pas des garanties.<br>
+    Tout investissement crypto comporte un risque de perte totale de capital.<br><br>
+    Sources : CoinMarketCap, CoinGecko, CryptoTicker, Spotted Crypto, Coinbase Research, Grayscale Research, Bitwise, CoinTelegraph, The Motley Fool.<br>
+    Rapport genere le 28 mars 2026.</p>
+  </div>
+
+</div>
+</body>
+</html>

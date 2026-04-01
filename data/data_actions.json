@@ -1,0 +1,72 @@
+[
+  {
+    "id": "c78a2f8d",
+    "crypto_id": "polkadot",
+    "symbol": "DOT",
+    "action_type": "sell_signal",
+    "note": "Vendre tous !",
+    "target_price": 5.0,
+    "created_at": "2026-03-28T14:56:32.850423",
+    "resolved": false
+  },
+  {
+    "id": "6a3237b8",
+    "crypto_id": "solana",
+    "symbol": "SOL",
+    "action_type": "sell_signal",
+    "note": "Vendre tous !",
+    "target_price": 100.0,
+    "created_at": "2026-03-28T14:56:42.805435",
+    "resolved": false
+  },
+  {
+    "id": "3eedff70",
+    "crypto_id": "ethereum",
+    "symbol": "ETH",
+    "action_type": "buy_signal",
+    "note": "acheter 100€",
+    "target_price": 1900.0,
+    "created_at": "2026-03-28T14:58:01.854623",
+    "resolved": false
+  },
+  {
+    "id": "e5719852",
+    "crypto_id": "bitcoin",
+    "symbol": "BTC",
+    "action_type": "watch",
+    "note": "Alerte test",
+    "target_price": 60000.0,
+    "created_at": "2026-03-28T14:58:37.367686",
+    "resolved": false
+  },
+  {
+    "id": "30018934",
+    "crypto_id": "bitcoin",
+    "symbol": "BTC",
+    "action_type": "sell_signal",
+    "note": "vendre 10% ",
+    "target_price": 70000.0,
+    "created_at": "2026-03-28T14:58:57.241735",
+    "resolved": false
+  },
+  {
+    "id": "66fc5652",
+    "crypto_id": "bitcoin",
+    "symbol": "BTC",
+    "action_type": "buy_signal",
+    "note": "Acheter 100€",
+    "target_price": 61000.0,
+    "created_at": "2026-03-28T14:59:18.114854",
+    "resolved": false
+  },
+  {
+    "id": "e82d3ca2",
+    "crypto_id": "ethereum",
+    "symbol": "ETH",
+    "action_type": "buy_signal",
+    "note": "acheter 100€",
+    "target_price": 2000.0,
+    "created_at": "2026-03-28T14:59:35.523858",
+    "resolved": false
+  }
+]

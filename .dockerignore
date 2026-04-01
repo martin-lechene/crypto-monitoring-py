@@ -1,0 +1,10 @@
+__pycache__
+*.py[cod]
+.git
+.gitignore
+*.bat
+docs/
+examples/
+data/
+src/crypto_alerts.py
+src/crypto_alerts_v2.py

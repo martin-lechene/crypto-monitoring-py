@@ -1,0 +1,75 @@
+{
+  "next_id": 6,
+  "alerts": [
+    {
+      "id": 1,
+      "crypto_id": "bitcoin",
+      "symbol": "BTC",
+      "alert_type": "variation",
+      "direction": "above",
+      "value": 3.0,
+      "sound_file": "D:/My life/a_trier/download/Audio/doganddev-music.wav",
+      "repeat": false,
+      "variation_minutes": 10,
+      "active": true,
+      "triggered_count": 0,
+      "created_at": "2026-03-28T15:00:24.497426"
+    },
+    {
+      "id": 2,
+      "crypto_id": "solana",
+      "symbol": "SOL",
+      "alert_type": "variation",
+      "direction": "above",
+      "value": 25.0,
+      "sound_file": "D:/My life/a_trier/download/Audio/doganddev-music.wav",
+      "repeat": false,
+      "variation_minutes": 30,
+      "active": true,
+      "triggered_count": 0,
+      "created_at": "2026-03-28T15:03:34.562520"
+    },
+    {
+      "id": 3,
+      "crypto_id": "ethereum",
+      "symbol": "ETH",
+      "alert_type": "variation",
+      "direction": "above",
+      "value": 25.0,
+      "sound_file": "D:/My life/a_trier/download/Audio/doganddev-music.wav",
+      "repeat": false,
+      "variation_minutes": 30,
+      "active": true,
+      "triggered_count": 0,
+      "created_at": "2026-03-28T15:03:43.622856"
+    },
+    {
+      "id": 4,
+      "crypto_id": "bitcoin",
+      "symbol": "BTC",
+      "alert_type": "variation",
+      "direction": "above",
+      "value": 25.0,
+      "sound_file": "D:/My life/a_trier/download/Audio/doganddev-music.wav",
+      "repeat": false,
+      "variation_minutes": 30,
+      "active": true,
+      "triggered_count": 0,
+      "created_at": "2026-03-28T15:03:49.925846"
+    },
+    {
+      "id": 5,
+      "crypto_id": "polkadot",
+      "symbol": "DOT",
+      "alert_type": "variation",
+      "direction": "above",
+      "value": 25.0,
+      "sound_file": "D:/My life/a_trier/download/Audio/doganddev-music.wav",
+      "repeat": false,
+      "variation_minutes": 30,
+      "active": true,
+      "triggered_count": 0,
+      "created_at": "2026-03-28T15:03:57.415801"
+    }
+  ]
+}

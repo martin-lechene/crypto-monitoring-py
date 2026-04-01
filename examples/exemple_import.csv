@@ -1,0 +1,6 @@
+crypto_id,type,quantity,price_eur,date,fees,notes
+bitcoin,buy,0.00015,66000,2026-03-20 10:30,0.15,Premier achat BTC
+ethereum,buy,0.005,2000,2026-03-21 14:00,0.10,Achat ETH avant upgrade
+solana,buy,0.12,82,2026-03-22 09:15,0.08,SOL position avant Alpenglow
+polkadot,buy,1.5,4.50,2026-03-23 11:00,0.05,DOT post-halving
+chainlink,buy,0.7,12,2026-03-24 16:30,0.06,LINK expansion CCIP
